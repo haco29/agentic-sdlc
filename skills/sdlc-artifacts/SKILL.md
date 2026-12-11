@@ -7,7 +7,8 @@ description: Defines where SDLC artifacts live (sdlc/<branch>/spec.md, plan.md, 
 
 The loop is `/sdlc:spec → /sdlc:plan → /sdlc:build → /sdlc:test → /sdlc:review → /sdlc:code-simplify → /sdlc:pr`. Every
 command leaves evidence in the repo, so the next session, the reviewer and `/sdlc:pr` can see
-what actually happened. Chat history is not evidence.
+what actually happened. Chat history is not evidence. After the PR opens, `/sdlc:pr` runs
+`sdlc:self-improve` on the fixed review findings and the simplify commits.
 
 ## Where artifacts live
 
@@ -31,7 +32,7 @@ DIR="sdlc/$BRANCH"
 | `spec.md` | `/sdlc:spec` | Status, objective, scope and non-goals, success criteria, edge-case decisions, open questions |
 | `plan.md` | `/sdlc:plan`, then updated by every command | Approach, tasks with acceptance criteria, risks, command coverage, test evidence |
 | `todo.md` | `/sdlc:plan`, ticked by `/sdlc:build` | One checkbox per task, same numbering as `plan.md` |
-| `review.md` | `/sdlc:review` | Findings and what happened to each |
+| `review.md` | `/sdlc:review` | Findings and what happened to each: `fixed`, `won't fix: <reason>` or `rejected: <reason>` |
 | `pr.md` | `/sdlc:pr`, only when no PR can be opened | Title, base branch, body, gate results |
 
 A decision with a real trade-off goes in `docs/decisions/NNNN-<title>.md` as an ADR, linked

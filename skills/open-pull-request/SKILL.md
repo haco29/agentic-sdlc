@@ -30,7 +30,7 @@ checklist are defined in `sdlc:sdlc-artifacts`.
      - **What changed**: one line per task from `plan.md`.
      - **How it was tested**: the latest Test evidence lines, verbatim.
      - **Gates**: the gate table.
-     - **Review**: from `review.md`, what was fixed and what was deferred, with reasons.
+     - **Review**: from `review.md`, what was fixed, deferred and rejected, with reasons.
      - **Out of scope**: the spec's non-goals and any follow-ups.
 6. **Choose the repo and base.** The PR goes to the repository `origin` points at:
    `gh repo view --json nameWithOwner,isFork,defaultBranchRef,viewerPermission`. On a fork,
@@ -48,7 +48,10 @@ checklist are defined in `sdlc:sdlc-artifacts`.
      and tell the user to paste it into their review tool. Without write access, also say
      why, and that a fork or a copy of their own would let them open a real PR. Never
      create a fork or a repo for them.
-8. **Tick nothing new.** `/sdlc:pr` is not in the coverage list; the PR itself is the evidence.
+8. **Lessons.** Run `sdlc:self-improve` on this branch's fixed review findings and
+   simplify commits. Print its lessons in the session right under the PR URL (or the
+   `pr.md` note), or `Lessons: none`.
+9. **Tick nothing new.** `/sdlc:pr` is not in the coverage list; the PR itself is the evidence.
 
 ## Never
 
