@@ -19,7 +19,7 @@ Invoke `sdlc:code-review-and-quality`. Paths come from `sdlc:sdlc-artifacts`.
    one in its own commit, re-run the tests, and set its status to `fixed` or
    `won't fix: <reason>`.
 6. **Lessons.** Don't propose rule changes here. `/sdlc:pr` runs `sdlc:self-improve` on the
-   fixed findings and the simplify commits once both have landed.
+   fixed findings and the simplify commits.
 7. Tick `/sdlc:review` in the coverage checklist, for example
    `5 findings: 3 fixed, 1 won't fix, 1 rejected`, and commit `review.md` and `plan.md` as
    `docs(sdlc): review for <feature>`.

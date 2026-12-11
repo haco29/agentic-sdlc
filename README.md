@@ -60,7 +60,7 @@ clash with the built-in commands. Use the plugin when you can.
 | `/sdlc:test` | Maps every success criterion and edge case to a test and closes the gaps; or reproduces a bug test-first | New tests, a criteria → tests table |
 | `/sdlc:review` | Five-axis review (correctness, readability, architecture, security, performance) by a reviewer agent in its own context, each finding confirmed against the code | `review.md` with a status per finding |
 | `/sdlc:code-simplify` | Simplifies without changing behavior, one change at a time, tests green throughout | A `refactor:` commit, or "nothing to simplify" |
-| `/sdlc:pr` | Checks the gates and opens a PR that carries the evidence; writes `pr.md` when there's no GitHub or no write access. Then runs `self-improve` | A PR, or `pr.md`, and lessons in the session |
+| `/sdlc:pr` | Checks the gates and opens a PR that carries the evidence; writes `pr.md` when there's no GitHub or no write access. Then runs `sdlc:self-improve` | A PR, or `pr.md`, and lessons in the session |
 
 ## Artifacts and gates
 
@@ -95,12 +95,9 @@ Treat the kit like code. When a review keeps flagging the same thing, or a step 
 feeling wrong, change the skill or command in a PR, not in your head. That's the Red Queen
 loop applied to the process itself.
 
-`/sdlc:pr` runs it for you. [`self-improve`](skills/self-improve/SKILL.md) takes the review
-findings that were fixed and the simplify changes, asks what was missing behind each mistake
-that could recur, and proposes the fix in this kit, your repo or your own `CLAUDE.md`, as a
-check that runs on its own when one can catch it. Each lesson shows where it goes, the exact
-text and why. Nothing is applied until you say yes, and then on its own branch, never the
-PR's.
+`/sdlc:pr` runs that loop for you with [`sdlc:self-improve`](skills/self-improve/SKILL.md):
+it proposes a lesson for each fixed mistake that could recur, in this kit, your repo or your
+own `CLAUDE.md`, and applies none without your yes.
 
 ## License
 

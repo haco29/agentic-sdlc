@@ -50,7 +50,7 @@ checklist are defined in `sdlc:sdlc-artifacts`.
      create a fork or a repo for them.
 8. **Lessons.** Run `sdlc:self-improve` on this branch's fixed review findings and
    simplify commits. Print its lessons in the session right under the PR URL (or the
-   `pr.md` note), or `Lessons: none`. They never go in the body or `pr.md`.
+   `pr.md` note), or `Lessons: none`.
 9. **Tick nothing new.** `/sdlc:pr` is not in the coverage list; the PR itself is the evidence.
 
 ## Never
