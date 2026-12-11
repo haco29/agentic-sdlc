@@ -13,11 +13,13 @@ Invoke `sdlc:code-review-and-quality`. Paths come from `sdlc:sdlc-artifacts`.
    Suggestion), a `file:line` and a concrete fix.
 3. **Record.** Write the findings to `$DIR/review.md` as a table with a Status column, all
    starting as `open`.
-4. **Decide together.** Present the findings and ask which to fix. Fix each chosen one in
-   its own commit, re-run the tests, and set its status to `fixed` or
+4. **Confirm.** Check each finding against the code before presenting it. Set the ones the
+   code disproves to `rejected: <reason>`.
+5. **Decide together.** Present the confirmed findings and ask which to fix. Fix each chosen
+   one in its own commit, re-run the tests, and set its status to `fixed` or
    `won't fix: <reason>`.
-5. **Red Queen.** When a finding is something a rule should have prevented (it recurs, or
-   it breaks a project convention), propose the rule text and where it belongs
-   (`CLAUDE.md` or a skill). Don't apply it without approval.
-6. Tick `/sdlc:review` in the coverage checklist, for example `5 findings: 3 fixed, 2 won't fix`,
-   and commit `review.md` and `plan.md` as `docs(sdlc): review for <feature>`.
+6. **Lessons.** Don't propose rule changes here. `/sdlc:pr` runs `sdlc:self-improve` on the
+   fixed findings and the simplify commits once both have landed.
+7. Tick `/sdlc:review` in the coverage checklist, for example
+   `5 findings: 3 fixed, 1 won't fix, 1 rejected`, and commit `review.md` and `plan.md` as
+   `docs(sdlc): review for <feature>`.

@@ -30,7 +30,7 @@ checklist are defined in `sdlc:sdlc-artifacts`.
      - **What changed**: one line per task from `plan.md`.
      - **How it was tested**: the latest Test evidence lines, verbatim.
      - **Gates**: the gate table.
-     - **Review**: from `review.md`, what was fixed and what was deferred, with reasons.
+     - **Review**: from `review.md`, what was fixed, deferred and rejected, with reasons.
      - **Out of scope**: the spec's non-goals and any follow-ups.
 6. **Choose the repo and base.** The PR goes to the repository `origin` points at:
    `gh repo view --json nameWithOwner,isFork,defaultBranchRef,viewerPermission`. On a fork,
