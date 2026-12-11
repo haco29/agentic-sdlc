@@ -45,8 +45,9 @@ Use the widest scope the lesson is true for:
 1. **This kit:** true for every repo that uses it. The target is in
    `haco29/agentic-sdlc`: its CI (`.github/workflows/validate.yml`), or a command or skill
    named by its repo path, such as `commands/review.md`. Read it from the kit's default
-   branch (`gh api repos/haco29/agentic-sdlc/contents/<path>`), or the working tree when
-   you are in that repo: the installed copy can be older. Include a version bump in
+   branch (`gh api -H "Accept: application/vnd.github.raw" repos/haco29/agentic-sdlc/contents/<path>`),
+   or the working tree when you are in that repo: the installed copy can be older. When
+   neither works, read the installed copy and say it may be stale. Include a version bump in
    `.claude-plugin/plugin.json` and `marketplace.json`.
 2. **The repo:** true for everyone working in this repo. The target is a check the repo
    runs (CI, a lint rule, a hook, a test), or a skill under `.claude/skills/`, a new one
@@ -91,8 +92,10 @@ out of it; those belong in the Why line. With no lessons, report `Lessons: none`
   lessons are follow-ups, not part of this PR's change.
 - **Propose, don't apply.** Apply a lesson only when the engineer says yes to it in this
   session. In the current repo, cut its own branch from the default branch in a separate
-  worktree (`git worktree add -b <type>/<slug> <path> origin/$DEFAULT`), make one commit
-  there, and give the engineer the branch. Never commit a lesson on the PR's branch, and
+  worktree: `git fetch origin "$DEFAULT"`, then
+  `git worktree add --no-track -b <type>/<slug> <path> origin/$DEFAULT` (with no remote,
+  skip the fetch and use `$DEFAULT`). Make one commit there, and give the engineer the
+  branch. Never commit a lesson on the PR's branch, and
   don't push it. Anywhere else, apply it only where the engineer says.
 - **Unattended runs report only.** When no one is there to say yes, print the lessons and
   apply none.
