@@ -48,7 +48,10 @@ checklist are defined in `sdlc:sdlc-artifacts`.
      and tell the user to paste it into their review tool. Without write access, also say
      why, and that a fork or a copy of their own would let them open a real PR. Never
      create a fork or a repo for them.
-8. **Tick nothing new.** `/sdlc:pr` is not in the coverage list; the PR itself is the evidence.
+8. **Lessons.** Run `sdlc:self-improve` on this branch's fixed review findings and
+   simplify commits. Print its lessons in the session right under the PR URL (or the
+   `pr.md` note), or `Lessons: none`. They never go in the body or `pr.md`.
+9. **Tick nothing new.** `/sdlc:pr` is not in the coverage list; the PR itself is the evidence.
 
 ## Never
 
