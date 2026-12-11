@@ -6,12 +6,14 @@ The software lifecycle we always agreed on, run by the agent instead of skipped.
 spec   →  plan   →  build       →  test   →  review      →  code-simplify  →  pr
 grill     slice     test-first     close     fresh-eyes      tidy, same        gates +
 & write   tasks     one commit     gaps      review          behavior          evidence
+                                                                               + lessons
 ```
 
 Each step is a command in the plugin's namespace: `/sdlc:spec`, `/sdlc:plan` and so on.
 Each command has one job, backed by a skill that knows how to do it well. Each one leaves
 evidence in `sdlc/<branch>/`, so the next session, the reviewer and `/sdlc:pr` can see what
-actually happened. You approve at the gates: the spec, the plan and the PR.
+actually happened. You approve at the gates: the spec, the plan and the PR. After the PR
+opens, the agent proposes what to change so the mistakes review caught don't happen again.
 
 ## Install
 
@@ -56,9 +58,9 @@ clash with the built-in commands. Use the plugin when you can.
 | `/sdlc:plan` | Slices the spec into 2–5 vertical tasks, each with acceptance criteria and its test | `plan.md`, `todo.md` |
 | `/sdlc:build` | Next task: failing test, smallest fix, full suite, one commit. `/sdlc:build auto` runs them all after one approval | Commits, ticked `todo.md`, test evidence |
 | `/sdlc:test` | Maps every success criterion and edge case to a test and closes the gaps; or reproduces a bug test-first | New tests, a criteria → tests table |
-| `/sdlc:review` | Five-axis review (correctness, readability, architecture, security, performance) by a reviewer agent in its own context | `review.md` with a status per finding |
+| `/sdlc:review` | Five-axis review (correctness, readability, architecture, security, performance) by a reviewer agent in its own context, each finding confirmed against the code | `review.md` with a status per finding |
 | `/sdlc:code-simplify` | Simplifies without changing behavior, one change at a time, tests green throughout | A `refactor:` commit, or "nothing to simplify" |
-| `/sdlc:pr` | Checks the gates and opens a PR that carries the evidence; writes `pr.md` when there's no GitHub or no write access | A PR, or `pr.md` |
+| `/sdlc:pr` | Checks the gates and opens a PR that carries the evidence; writes `pr.md` when there's no GitHub or no write access. Then runs `self-improve` | A PR, or `pr.md`, and lessons in the session |
 
 ## Artifacts and gates
 
@@ -81,7 +83,7 @@ in [`skills/sdlc-artifacts`](skills/sdlc-artifacts/SKILL.md).
 
 | Part | Source |
 |---|---|
-| `commands/`, `skills/sdlc-artifacts`, `skills/open-pull-request` | This repo: the loop, the artifact layout, the gates and `/sdlc:pr` |
+| `commands/`, `skills/sdlc-artifacts`, `skills/open-pull-request`, `skills/self-improve` | This repo: the loop, the artifact layout, the gates, `/sdlc:pr` and the lessons after review |
 | `skills/*` (everything else), `agents/`, `references/` | Vendored from [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) at a pinned commit, see [UPSTREAM.md](UPSTREAM.md) |
 
 The vendored files were copied once and are maintained here; they don't pull upstream
@@ -92,6 +94,13 @@ changes. [UPSTREAM.md](UPSTREAM.md) lists how they differ.
 Treat the kit like code. When a review keeps flagging the same thing, or a step keeps
 feeling wrong, change the skill or command in a PR, not in your head. That's the Red Queen
 loop applied to the process itself.
+
+`/sdlc:pr` runs it for you. [`self-improve`](skills/self-improve/SKILL.md) takes the review
+findings that were fixed and the simplify changes, asks what was missing behind each mistake
+that could recur, and proposes the fix in this kit, your repo or your own `CLAUDE.md`, as a
+check that runs on its own when one can catch it. Each lesson shows where it goes, the exact
+text and why. Nothing is applied until you say yes, and then on its own branch, never the
+PR's.
 
 ## License
 
